@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Healthy Food Challenge - Game</title>
+
+
+<style>
+
+body{
+    font-family:Arial,sans-serif;
+    background:#dff5e1;
+    text-align:center;
+    padding:20px;
+}
+
+
+h1,h2{
+    color:#2e7d32;
+}
+
+
+nav{
+    background:#4CAF50;
+    padding:15px;
+    border-radius:10px;
+    margin-bottom:20px;
+}
+
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin:10px;
+    font-size:18px;
+    font-weight:bold;
+}
+
+
+nav a:hover{
+    color:#c8e6c9;
+}
+
+
+.screen{
+
+    background:white;
+    width:500px;
+    margin:30px auto;
+    padding:25px;
+    border-radius:15px;
+    border:3px solid #4CAF50;
+
+}
+
+
+
+.choice{
+
+    background:white;
+    border:2px solid #4CAF50;
+    padding:15px;
+    margin:10px;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:20px;
+
+}
+
+
+.choice:hover{
+
+    background:#c8e6c9;
+
+}
+
+
+
+button{
+
+    padding:12px 25px;
+    background:#4CAF50;
+    color:white;
+    border:none;
+    border-radius:8px;
+    font-size:18px;
+    cursor:pointer;
+
+}
+
+
+button:hover{
+
+    background:#388e3c;
+
+}
+
+
+
+.footer{
+
+    background:black;
+    color:white;
+    padding:20px;
+    margin-top:40px;
+
+}
+
+
+</style>
+
+</head>
+
+
+<body>
+
+
+
+<!-- NAVIGATION -->
+
+<nav>
+
+<a href="index.html">🏠 Home</a>
+
+<a href="objectives.html">🎯 Objectives</a>
+
+<a href="game.html">🎮 Game</a>
+
+<a href="player.html">🏆 Top Players</a>
+
+<a href="credits.html">🎬 Credits</a>
+
+</nav>
+
+
+
+
+
+
+
+<!-- GAME -->
+
+
+<div id="game" class="screen">
+
+
+<h2 id="welcome"></h2>
+
+
+<h1 id="level"></h1>
+
+
+<h2 id="question"></h2>
+
+
+<div id="choices"></div>
+
+
+<h2 id="score"></h2>
+
+
+</div>
+
+
+
+
+
+
+
+
+<footer>
+
+
+<div class="footer">
+
+
+<h2>WEB GAME DEVELOPER</h2>
+
+
+<p>ALDREN JAY ARIG</p>
+
+
+<p>CREATED: JULY 22 2026</p>
+
+
+</div>
+
+
+</footer>
+
+
+
+
+
+
+
+
+<script>
+
+
+let player = localStorage.getItem("playerName");
+
+
+let current = 0;
+
+let score = 0;
+
+
+
+if(player == null || player==""){
+
+player="Player";
+
+}
+
+
+
+document.getElementById("welcome").innerHTML =
+"👋 Welcome, <b>"+player+"</b>!";
+
+
+
+
+
+let levels=[
+
+
+{
+
+question:"Level 1: Which is a healthy breakfast?",
+
+choices:[
+
+"🍎 Apple",
+
+"🍟 French Fries",
+
+"🍭 Candy"
+
+],
+
+answer:"🍎 Apple"
+
+},
+
+
+
+{
+
+question:"Level 2: Which drink is healthier?",
+
+choices:[
+
+"🥤 Soda",
+
+"💧 Water",
+
+"🍺 Energy Drink"
+
+],
+
+answer:"💧 Water"
+
+},
+
+
+
+{
+
+question:"Level 3: Which food gives protein?",
+
+choices:[
+
+"🍗 Chicken",
+
+"🍭 Candy",
+
+"🍟 Chips"
+
+],
+
+answer:"🍗 Chicken"
+
+},
+
+
+
+{
+
+question:"Level 4: Which food should you eat more?",
+
+choices:[
+
+"🥦 Vegetables",
+
+"🍩 Donuts",
+
+"🍬 Sweets"
+
+],
+
+answer:"🥦 Vegetables"
+
+},
+
+
+
+{
+
+question:"Level 5: Which habit keeps you healthy?",
+
+choices:[
+
+"🏃 Exercise",
+
+"Skipping meals",
+
+"Always eating junk food"
+
+],
+
+answer:"🏃 Exercise"
+
+}
+
+
+];
+
+
+
+
+
+
+
+
+function loadQuestion(){
+
+
+
+if(current >= levels.length){
+
+
+document.getElementById("game").innerHTML =
+
+
+"<h1>🏆 Game Finished!</h1>"+
+
+"<h2>🎉 Congratulations "+player+"!</h2>"+
+
+"<h2>⭐ Final Score: "+score+" points</h2>"+
+
+"<p>You completed all 5 levels!</p>"+
+
+"<button onclick='location.href=\"index.html\"'>🏠 Home</button>";
+
+
+
+return;
+
+
+}
+
+
+
+
+document.getElementById("level").innerHTML =
+
+"Level "+(current+1)+" of 5";
+
+
+
+document.getElementById("question").innerHTML =
+
+levels[current].question;
+
+
+
+let choices=document.getElementById("choices");
+
+
+choices.innerHTML="";
+
+
+
+
+levels[current].choices.forEach(function(choice){
+
+
+let btn=document.createElement("div");
+
+
+btn.className="choice";
+
+
+btn.innerHTML=choice;
+
+
+
+btn.onclick=function(){
+
+checkAnswer(choice);
+
+};
+
+
+
+choices.appendChild(btn);
+
+
+
+});
+
+
+
+
+document.getElementById("score").innerHTML =
+
+"⭐ "+player+"'s Score: "+score;
+
+
+
+}
+
+
+
+
+
+
+
+
+
+function checkAnswer(choice){
+
+
+
+if(choice == levels[current].answer){
+
+
+score += 20;
+
+
+alert("✅ Correct! +20 Points");
+
+
+}
+
+else{
+
+
+alert("❌ Incorrect Answer");
+
+
+}
+
+
+
+current++;
+
+
+loadQuestion();
+
+
+
+}
+
+
+
+loadQuestion();
+
+
+
+</script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Healthy Food Challenge - Home</title>
+
+
+<style>
+
+body{
+    font-family:Arial,sans-serif;
+    background:#dff5e1;
+    text-align:center;
+    padding:20px;
+}
+
+
+h1,h2{
+    color:#2e7d32;
+}
+
+
+nav{
+    background:#4CAF50;
+    padding:15px;
+    border-radius:10px;
+    margin-bottom:20px;
+}
+
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin:10px;
+    font-size:18px;
+    font-weight:bold;
+}
+
+
+nav a:hover{
+    color:#c8e6c9;
+}
+
+
+
+.screen{
+
+    background:white;
+    width:500px;
+    margin:30px auto;
+    padding:25px;
+    border-radius:15px;
+    border:3px solid #4CAF50;
+
+}
+
+
+
+input{
+
+    width:80%;
+    padding:12px;
+    font-size:18px;
+    margin:15px;
+    border:2px solid #4CAF50;
+    border-radius:8px;
+
+}
+
+
+
+button{
+
+    padding:12px 25px;
+    margin:10px;
+    font-size:18px;
+    background:#4CAF50;
+    color:white;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+
+}
+
+
+button:hover{
+
+    background:#388e3c;
+
+}
+
+
+
+.footer{
+
+    background:black;
+    color:white;
+    padding:20px;
+    margin-top:40px;
+
+}
+
+
+</style>
+
+
+</head>
+
+
+
+<body>
+
+
+
+<!-- NAVIGATION -->
+
+<nav>
+
+<a href="index.html">🏠 Home</a>
+
+<a href="objectives.html">🎯 Objectives</a>
+
+<a href="game.html">🎮 Game</a>
+
+<a href="player.html">🏆 Top Players</a>
+
+<a href="credits.html">🎬 Credits</a>
+
+</nav>
+
+
+
+
+
+
+<!-- HOME SCREEN -->
+
+
+<div class="screen" id="home">
+
+
+<h1>🥗 Healthy Food Challenge 🍎</h1>
+
+
+<h2>🏠 Home Screen</h2>
+
+
+<p>
+Welcome to the Healthy Food Challenge!
+</p>
+
+
+<p>
+Test your knowledge about nutrition, healthy foods,
+and good lifestyle choices.
+</p>
+
+
+
+<h2>🎯 About The Game</h2>
+
+
+<p>
+Choose the correct answers, earn points,
+and complete all 5 levels to become a
+Healthy Food Champion!
+</p>
+
+
+
+
+<h2>👤 Enter Your Name</h2>
+
+
+<input 
+type="text" 
+id="playerName"
+placeholder="Enter your name">
+
+
+
+<br>
+
+
+<button onclick="startGame()">
+
+▶ Start Game
+
+</button>
+
+
+</div>
+
+
+
+
+
+
+<!-- FOOTER -->
+
+
+<footer>
+
+
+<div class="footer">
+
+
+<h2>WEB GAME DEVELOPER</h2>
+
+
+<p>
+ALDREN JAY ARIG
+</p>
+
+
+<p>
+CREATED: JULY 22 2026
+</p>
+
+
+</div>
+
+
+</footer>
+
+
+
+
+
+
+<script>
+
+
+function startGame(){
+
+
+let name=document.getElementById("playerName").value.trim();
+
+
+
+if(name==""){
+
+alert("Please enter your name first!");
+
+return;
+
+}
+
+
+
+localStorage.setItem("playerName",name);
+
+
+
+window.location.href="game.html";
+
+
+}
+
+
+
+</script>
+
+
+
+</body>
+
+</html>
